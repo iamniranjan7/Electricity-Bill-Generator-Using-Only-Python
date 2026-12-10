@@ -18,7 +18,7 @@ def take_name():
 
 def take_units():
         
-        units = float(input())
+        units = float(input("Enter no of units you consumed:"))
         
         # try:
         #     units = float(units)
@@ -35,7 +35,7 @@ def take_units():
             return units
         return units
 
-# t_unit = take_units()
+
 
 def calculate_energy_charge(units):
     rate1 = 3.0
@@ -57,7 +57,7 @@ def calculate_energy_charge(units):
         bill = (100 * rate1) + (100 * rate2) + (100 * rate3) + ((units - 300) * rate4)
     else:
         bill = (100 * rate1) + (100 * rate2) + (100 * rate3) + (200 * rate4) + ((units - 500) * rate5)
-    print(f"before charges {bill}")
+    # print(f"before charges {bill}")
     return bill
 
 
@@ -65,7 +65,7 @@ def Fixed_charge(bill):
     charges = 50
     if bill >= 0:
         bill = bill + charges
-    print(f"After fixed charges{bill}")
+    # print(f"After fixed charges{bill}")
     return round(bill,2)
     
 
@@ -75,55 +75,69 @@ def Meter_charge(bill):
     charges = 25
     if bill >= 0:
         bill = bill + charges
-    print(f"After meter charges{bill}")
+    # print(f"After meter charges{bill}")
     return round(bill)
 
 
 def subtotal(bill):
-    print(f"subtotal is {bill}")
+    # print(f"subtotal is {bill}")
     return bill
 
 
 def calculate_duty(bill):
     duty_rate = 0.05
     aftr_d_rate = (bill * duty_rate) + bill
-    print(f"After duty rate{aftr_d_rate}")
+    # print(f"After duty rate{aftr_d_rate}")
     return aftr_d_rate
     
 
-take_name()
-t_units = take_units()
-calculated_energy = calculate_energy_charge(600)
+# take_name()
+# t_units = take_units()
+# calculated_energy = calculate_energy_charge(600)
 
-fxd_chrg = Fixed_charge(calculated_energy)
-mtr_chrg = Meter_charge(fxd_chrg)
-sb_total = subtotal(mtr_chrg)
-calculate_duty(sb_total)
+# fxd_chrg = Fixed_charge(calculated_energy)
+# mtr_chrg = Meter_charge(fxd_chrg)
+# sb_total = subtotal(mtr_chrg)
+# calculate_duty(sb_total)
 
 
 #Everything All At Once
 
 def Electricity_Bill():
-    print("\n------Electricity Bill Generator------\n")
-    name = take_name()
-    inp_unit = take_units()
-    
-    print("\nHere is your Electricity bill!")
-    (name,units)
-    
-    while True :
-        if choice == "1":
-            units = take_units("\nEnter the Deposit units: ")
-            balance=deposit(balance,units)
-        elif choice == "2":
-            units = take_units("\nEnter Withdraw units: ")
-            balance = Withdrawal(balance,units)
-            show_balance(name,balance)
-        elif choice == "3":
-            show_balance(name,balance)
-        elif choice =="4":
-            print("\n------Thank You------\n")
-            break
-        else:
-            print("\nInvalid Choice. \n Please Enter 1-4")
+    print("\n------ Electricity Bill Generator ------\n")
 
+    # Step 1: Get customer details
+    name = take_name()
+    units = take_units()
+
+    # Step 2: Calculate energy charges
+    calculated_energy = calculate_energy_charge(units)
+
+    # Step 3: Add fixed charges
+    fxd_chrg = Fixed_charge(calculated_energy)
+
+    # Step 4: Add meter charges
+    mtr_chrg = Meter_charge(fxd_chrg)
+
+    # Step 5: Calculate subtotal
+    sb_total = subtotal(mtr_chrg)
+
+    # Step 6: Calculate electricity duty
+    final_bill = calculate_duty(sb_total)
+
+    # Step 7: Display final bill
+    print("\n========== ELECTRICITY BILL ==========")
+    print(f"Customer Name       : {name}")
+    print(f"Units Consumed      : {units}")
+    print(f"Energy Charges      : ₹{calculated_energy:.2f}")
+    print(f"Fixed Charges       : ₹50.00")
+    print(f"Meter Charges       : ₹25.00")
+    print(f"Subtotal            : ₹{sb_total:.2f}")
+    print(f"Electricity Duty    : ₹{sb_total * 0.05:.2f}")
+    print("--------------------------------------")
+    print(f"Total Bill          : ₹{final_bill:.2f}")
+    print("======================================")
+    
+
+# Main program execution
+Electricity_Bill()
